@@ -1,5 +1,3 @@
-import prependHttp from "prepend-http";
-
 export type MetricKey = "CLS" | "FCP" | "LCP" | "INP" | "TTFB" | "RTT";
 
 export const CORE_WEB_VITALS: MetricKey[] = ["LCP", "CLS", "INP"];
@@ -210,6 +208,16 @@ export interface CruxSite {
 	"INP-SN"?: CruxMetric;
 	"FCP-SN"?: CruxMetric;
 	minimalGood?: number;
+}
+
+// Prepend "https://" to humanized URLs like example.com or localhost,
+// leaving existing schemes, protocol-relative URLs and paths untouched.
+function prependHttp(url: string): string {
+	const trimmed = url.trim();
+	if (/^\.*\/|^(?!localhost)\w+?:/.test(trimmed)) {
+		return trimmed;
+	}
+	return trimmed.replace(/^(?!(?:\w+?:)?\/\/)/, "https://");
 }
 
 export function normalizeUrl(url: string): string {

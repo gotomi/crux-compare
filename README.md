@@ -81,14 +81,22 @@ src/
 │   ├── MetricsByUrl.svelte     # per-metric sections (mode switch)
 │   ├── Metric.svelte           # standard metric card
 │   ├── MetricHistory.svelte    # history card with sparkline
+│   ├── TrendPicker.svelte      # comparison week picker
 │   ├── Legend.svelte           # metric thresholds legend
 │   ├── Header.svelte           # collection period summary line
 │   ├── SavedQueries.svelte     # saved queries drawer
+│   ├── ThemeToggle.svelte      # light/dark/system switch
+│   ├── Logo.svelte             # brand mark
 │   ├── UrlWithIcon.svelte      # favicon + URL
 │   └── UiInput.svelte          # URL input with validation
 ├── lib/
 │   ├── crux.ts                 # metric constants, converters, grouping
+│   ├── crux.test.ts            # unit tests
+│   ├── historyApi.ts           # CrUX History API request helper
+│   ├── historyApi.test.ts      # unit tests
 │   └── savedQueries.ts         # localStorage persistence
+├── types/
+│   └── kruk.d.ts               # type declarations for kruk
 └── pages/
     ├── index.astro             # the page
     └── api/
@@ -110,17 +118,17 @@ src/
 
 ## Deployment
 
-The app deploys to **Cloudflare Workers** (the project uses `@astrojs/cloudflare`; `wrangler.jsonc` holds the Worker settings).
+The app deploys to **Cloudflare Workers** (the project uses `@astrojs/cloudflare` v15 with the `cf` CLI; `cloudflare.config.ts` holds the Worker settings).
 
 ```bash
-npx wrangler login   # one-time OAuth login
-npm run deploy       # astro build + wrangler deploy
+npx cf auth login    # one-time OAuth login
+npm run deploy       # cf deploy (builds and uploads)
 ```
 
 Secrets are read from `process.env` and must be set once on Cloudflare:
 
 ```bash
-npx wrangler secret put PSIKUS    # CrUX API key
+npx cf workers secrets update PSIKUS    # CrUX API key
 ```
 
-For local development put them in `.dev.vars` (gitignored); `astro dev`, `astro preview` and `wrangler dev` pick them up automatically. The KV namespace for Astro sessions (`SESSION`) is provisioned automatically on first deploy.
+For local development put them in `.dev.vars` (gitignored); `astro dev`, `astro preview` and `cf dev` pick them up automatically. The KV namespace for Astro sessions (`SESSION`) is provisioned automatically on first deploy.
