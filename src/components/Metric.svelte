@@ -56,18 +56,6 @@ const rankLabels = {
         transition: all var(--transition);
     }
 
-    .metric-card.good {
-        border-left-color: var(--success);
-    }
-
-    .metric-card.average {
-        border-left-color: var(--warning);
-    }
-
-    .metric-card.poor {
-        border-left-color: var(--danger);
-    }
-
     .metric-row {
         display: flex;
         align-items: center;
@@ -91,21 +79,6 @@ const rankLabels = {
         font-size: 0.95rem;
         white-space: nowrap;
         flex-shrink: 0;
-    }
-
-    .metric-value.good {
-        background: var(--success-soft);
-        color: var(--success);
-    }
-
-    .metric-value.average {
-        background: var(--warning-soft);
-        color: var(--warning);
-    }
-
-    .metric-value.poor {
-        background: var(--danger-soft);
-        color: var(--danger);
     }
 
     .value {

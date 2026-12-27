@@ -1,4 +1,4 @@
-import { defineConfig } from "cf/config";
+import { bindings, defineConfig } from "cf/config";
 
 export default defineConfig({
 	worker: {
@@ -7,6 +7,9 @@ export default defineConfig({
 		compatibilityFlags: ["nodejs_compat"],
 		observability: {
 			enabled: true,
+		},
+		env: {
+			PSIKUS: bindings.secret(),
 		},
 	},
 });

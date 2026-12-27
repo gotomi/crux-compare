@@ -58,9 +58,13 @@ const unitLabel = $derived(unit ? ` ${unit}` : "");
         </h2>
         {#if unit}
             <div
-                class="metric-badge"
-                class:good={metric.startsWith("CLS") || metric.startsWith("INP")}
-                class:time={!metric.startsWith("CLS")}
+                class={[
+                    "metric-badge",
+                    {
+                        good: metric.startsWith("CLS") || metric.startsWith("INP"),
+                        time: !metric.startsWith("CLS"),
+                    },
+                ]}
             >
                 {unit}
             </div>

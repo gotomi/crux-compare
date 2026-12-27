@@ -18,7 +18,7 @@ let initialData = $state({
 	experimental: false,
 });
 
-let promise = $state(Promise.reject(new Error("")));
+let promise = $state(null);
 let errors = $state({});
 let touched = $state({});
 let view = $state("overview");
@@ -258,86 +258,92 @@ function onSubmit(e) {
 </form>
 
 <div class="response">
-    {#await promise}
-        <p class="loader">
-            <img src="/loader.svg" alt="loading" />
-        </p>
-    {:then content}
-        {#if content.cruxData.error}
-            <p class="error">{content.cruxData.error}</p>
-        {:else}
-            {#if content.warnings?.length}
-                <div class="result-warning" role="status">
-                    {#each content.warnings as warning}
-                        <p>{warning}</p>
-                    {/each}
-                </div>
-            {/if}
-            <div class="result-header">
-                <Header data={content.cruxData} />
-                {#if activeView(content) === "overview" &&
-                    content.cruxData.params?.dates?.length > 1}
-                    <TrendPicker
-                        dates={content.cruxData.params.dates}
-                        bind:weeks={trendWeeks}
-                    />
-                {/if}
-            </div>
-            {#if hasAdvanced(content)}
-                <div class="view-tabs" role="tablist" aria-label="Result views">
-                    <button
-                        type="button"
-                        role="tab"
-                        id="tab-overview"
-                        aria-selected={activeView(content) === "overview"}
-                        aria-controls="panel-result"
-                        class:active={activeView(content) === "overview"}
-                        onclick={() => setView("overview")}
-                    >
-                        Overview
-                    </button>
-                    <button
-                        type="button"
-                        role="tab"
-                        id="tab-advanced"
-                        aria-selected={activeView(content) === "advanced"}
-                        aria-controls="panel-result"
-                        class:active={activeView(content) === "advanced"}
-                        onclick={() => setView("advanced")}
-                    >
-                        Advanced
-                    </button>
-                </div>
-            {/if}
-            {#if activeView(content) === "advanced"}
-                <div
-                    class="result-panel"
-                    id="panel-result"
-                    role="tabpanel"
-                    aria-labelledby="tab-advanced"
-                >
-                    <AdvancedMetrics data={content.advanced} />
-                </div>
+    {#if promise}
+        {#await promise}
+            <p class="loader">
+                <img src="/loader.svg" alt="loading" />
+            </p>
+        {:then content}
+            {#if content.cruxData.error}
+                <p class="error">{content.cruxData.error}</p>
             {:else}
-                <div
-                    class="result-panel"
-                    id="panel-result"
-                    role="tabpanel"
-                    aria-labelledby={hasAdvanced(content)
-                        ? "tab-overview"
-                        : undefined}
-                >
-                    <UrlsByMetric
-                        data={content.cruxData}
-                        bind:trendWeeks={trendWeeks}
-                    />
-                    <MetricsByUrl data={content.byMetric} />
+                {#if content.warnings?.length}
+                    <div class="result-warning" role="status">
+                        {#each content.warnings as warning}
+                            <p>{warning}</p>
+                        {/each}
+                    </div>
+                {/if}
+                <div class="result-header">
+                    <Header data={content.cruxData} />
+                    {#if activeView(content) === "overview" &&
+                        content.cruxData.params?.dates?.length > 1}
+                        <TrendPicker
+                            dates={content.cruxData.params.dates}
+                            bind:weeks={trendWeeks}
+                        />
+                    {/if}
                 </div>
+                {#if hasAdvanced(content)}
+                    <div class="view-tabs" role="tablist" aria-label="Result views">
+                        <button
+                            type="button"
+                            role="tab"
+                            id="tab-overview"
+                            aria-selected={activeView(content) === "overview"}
+                            aria-controls="panel-result"
+                            class={{
+                                active: activeView(content) === "overview",
+                            }}
+                            onclick={() => setView("overview")}
+                        >
+                            Overview
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            id="tab-advanced"
+                            aria-selected={activeView(content) === "advanced"}
+                            aria-controls="panel-result"
+                            class={{
+                                active: activeView(content) === "advanced",
+                            }}
+                            onclick={() => setView("advanced")}
+                        >
+                            Advanced
+                        </button>
+                    </div>
+                {/if}
+                {#if activeView(content) === "advanced"}
+                    <div
+                        class="result-panel"
+                        id="panel-result"
+                        role="tabpanel"
+                        aria-labelledby="tab-advanced"
+                    >
+                        <AdvancedMetrics data={content.advanced} />
+                    </div>
+                {:else}
+                    <div
+                        class="result-panel"
+                        id="panel-result"
+                        role="tabpanel"
+                        aria-labelledby={hasAdvanced(content)
+                            ? "tab-overview"
+                            : undefined}
+                    >
+                        <UrlsByMetric
+                            data={content.cruxData}
+                            bind:trendWeeks={trendWeeks}
+                        />
+                        <MetricsByUrl data={content.byMetric} />
+                    </div>
+                {/if}
             {/if}
-        {/if}
-    {:catch error}
-        <p class="error">{error.message}</p>
-    {/await}
+        {:catch error}
+            <p class="error">{error.message}</p>
+        {/await}
+    {/if}
 </div>
 
 <style>

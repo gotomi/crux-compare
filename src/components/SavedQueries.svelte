@@ -7,6 +7,7 @@ let queries = $state([]);
 let name = $state("");
 let currentQuery = $state("");
 let nameInput = $state(null);
+let fab = $state(null);
 
 const canSave = $derived(name.trim().length > 0 && currentQuery.length > 0);
 
@@ -15,21 +16,25 @@ onMount(() => {
 	currentQuery = window.location.search.slice(1);
 
 	const onKey = (e) => {
-		if (e.key === "Escape") open = false;
+		if (e.key === "Escape") closeDrawer();
 	};
 	window.addEventListener("keydown", onKey);
 	return () => window.removeEventListener("keydown", onKey);
 });
 
 function toggleDrawer() {
-	open = !open;
 	if (open) {
-		queueMicrotask(() => nameInput?.focus());
+		closeDrawer();
+		return;
 	}
+	open = true;
+	queueMicrotask(() => nameInput?.focus());
 }
 
 function closeDrawer() {
+	if (!open) return;
 	open = false;
+	fab?.focus();
 }
 
 function save() {
@@ -54,6 +59,7 @@ function preview(query) {
 <button
 	type="button"
 	class="fab"
+	bind:this={fab}
 	onclick={toggleDrawer}
 	aria-expanded={open}
 	aria-controls="saved-drawer"
@@ -81,10 +87,10 @@ function preview(query) {
 	<div class="backdrop" onclick={closeDrawer} aria-hidden="true"></div>
 {/if}
 
-<aside
+<div
 	id="saved-drawer"
-	class="drawer"
-	class:open
+	class={["drawer", { open }]}
+	inert={!open}
 	role="dialog"
 	aria-modal="true"
 	aria-label="Saved queries"
@@ -179,7 +185,7 @@ function preview(query) {
 			<li class="empty">No saved queries yet</li>
 		{/each}
 	</ul>
-</aside>
+</div>
 
 <style>
 	.fab {

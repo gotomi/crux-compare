@@ -21,7 +21,16 @@ describe("fetchHistoryRecords", () => {
 			if (url.includes("bad")) {
 				throw new Error("URL not found");
 			}
-			return { record: { key: { url } } };
+			return {
+				record: {
+					key: { url },
+					collectionPeriod: {
+						firstDate: { year: 2026, month: 11, day: 1 },
+						lastDate: { year: 2026, month: 11, day: 28 },
+					},
+					metrics: {},
+				},
+			};
 		});
 
 		const result = await fetchHistoryRecords({

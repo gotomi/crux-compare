@@ -1,9 +1,9 @@
-import { buildQueryParams, runQuery } from "kruk";
+import { buildQueryParams, type FormFactor, runQuery } from "kruk";
 
 export interface HistoryRequestParams {
 	urls: string[];
 	apiKey: string;
-	formFactor?: string;
+	formFactor?: FormFactor;
 	origin: boolean;
 	metrics: string[];
 	periods?: number;

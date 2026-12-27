@@ -42,9 +42,11 @@ const maxOf = $derived.by(() => {
         </div>
         <div class="ad-grid">
             {#each ADS as ad}
-                {@const value = row.values[ad.key]}
-                {@const max = maxOf[ad.key] ?? 0}
-                <div class="ad-cell" class:missing={typeof value !== "number"}>
+                {let value = $derived(row.values[ad.key])}
+                {let max = $derived(maxOf[ad.key] ?? 0)}
+                <div
+                    class={["ad-cell", { missing: typeof value !== "number" }]}
+                >
                     <span class="ad-name">{ad.name}</span>
                     {#if typeof value === "number"}
                         <div

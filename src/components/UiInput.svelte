@@ -55,8 +55,7 @@ function handleBlur(e) {
                 : name + '-help'}
             aria-invalid={!!(error && touched)}
             required
-            class="text-input"
-            class:error={error && touched}
+            class={["text-input", { error: error && touched }]}
             oninput={handleInput}
             onblur={handleBlur}
             onkeydown={(e) => {

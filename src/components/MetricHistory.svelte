@@ -157,8 +157,11 @@ const activeDot = $derived.by(() => {
                 {#each trend.dots as dot (dot.index)}
                     <button
                         type="button"
-                        class="dot {dot.rank}"
-                        class:selected={pinnedIndex === dot.index}
+                        class={[
+                            "dot",
+                            dot.rank,
+                            { selected: pinnedIndex === dot.index },
+                        ]}
                         style={`left:${dot.xp}%;top:${dot.yp}%`}
                         aria-label={`${dot.label}: ${dot.value}${unit ? ` ${unit}` : ""}, ${dot.rank}`}
                         onmouseenter={() => (hoverIndex = dot.index)}
@@ -466,7 +469,7 @@ const activeDot = $derived.by(() => {
         color: var(--tooltip-poor);
     }
 
-    .pt-rank.n\/a {
+    .pt-rank.unknown {
         color: var(--tooltip-muted);
     }
 

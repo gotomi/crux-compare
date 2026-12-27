@@ -62,7 +62,9 @@ const tableHeading = $derived(table[0]);
                     <tr>
                         {#each tableHeading as cell}
                             <th
-                                class:core-vital={CORE_WEB_VITALS.includes(cell)}
+                                class={{
+                                    "core-vital": CORE_WEB_VITALS.includes(cell),
+                                }}
                                 title={cell.endsWith("-SN")
                                     ? "experimental: includes soft navigations"
                                     : undefined}
@@ -153,11 +155,16 @@ const tableHeading = $derived(table[0]);
                 </div>
                 <div class="metrics-grid">
                     {#each row.slice(1) as metric, metricIndex}
-                        {@const metricKey = tableHeading[metricIndex + 1]}
+                        {let metricKey = $derived(tableHeading[metricIndex + 1])}
                         <div class="metric-item">
                             <span
-                                class="metric-name"
-                                class:core-vital={CORE_WEB_VITALS.includes(metricKey)}
+                                class={[
+                                    "metric-name",
+                                    {
+                                        "core-vital":
+                                            CORE_WEB_VITALS.includes(metricKey),
+                                    },
+                                ]}
                             >{metricKey}</span>
                             <span class="metric-value {metric.rank}"
                                 >{metric.p75}{#if metric.trend}

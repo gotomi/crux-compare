@@ -14,7 +14,7 @@ A web tool for comparing Chrome UX Report (CrUX) field data across multiple orig
   - **LCP Resource Type** — image vs text LCP element
   - **LCP Image Phases** — p75 breakdown in ms: time to first byte, resource load delay, load duration, element render delay
 - **History mode** — 25-week CrUX History trends with sparklines and weekly rank strips (Overview tab; the Advanced tab is a follow-up)
-- **Experimental metrics** — enable the **experimental** checkbox to include kruk 0.8.0's experimental metrics:
+- **Experimental metrics** — enable the **experimental** checkbox to include kruk's experimental metrics:
   - **Soft-navigation CWV** — LCP-SN, CLS-SN, INP-SN, FCP-SN: the Core Web Vitals variants that include soft navigations reported by SPA sites, with the same thresholds as the stable metrics. Shown as extra summary-table columns and metric sections (also in history mode)
   - **Soft-navigation navigation types** — NAV_TYPES-SN: navigation-type shares including soft navigations, shown as a stacked-bar section in the Advanced tab
   - **Ad metrics** — AD-COUNT, AD-DENSITY, AD-CPU, AD-KB (p75 only, no thresholds) in the Advanced tab
@@ -23,11 +23,13 @@ A web tool for comparing Chrome UX Report (CrUX) field data across multiple orig
 ## Tech Stack
 
 - [Astro](https://astro.build) (SSR, Cloudflare Workers adapter) + [Svelte 5](https://svelte.dev) (runes)
-- [kruk](https://github.com/gotomi/kruk) `0.8.0` — CrUX API client via `fetch` (classic + advanced + experimental metrics, History API)
+- [kruk](https://github.com/gotomi/kruk) `0.9.0-beta.0` — CrUX API client via `fetch` (classic + advanced + experimental metrics, History API)
 
 ## Getting Started
 
 ### 1. Install
+
+Requires Node.js >= 22.12.0 (needed by kruk 0.9.0).
 
 ```bash
 git clone git@github.com:gotomi/crux-compare.git
@@ -95,8 +97,6 @@ src/
 │   ├── historyApi.ts           # CrUX History API request helper
 │   ├── historyApi.test.ts      # unit tests
 │   └── savedQueries.ts         # localStorage persistence
-├── types/
-│   └── kruk.d.ts               # type declarations for kruk
 └── pages/
     ├── index.astro             # the page
     └── api/
