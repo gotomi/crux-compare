@@ -4,7 +4,6 @@
 	"private": true,
 	"scripts": {
 		"dev": "astro dev",
-		"start": "astro dev",
 		"test": "vitest run",
 		"build": "astro build",
 		"preview": "astro preview",
@@ -15,28 +14,27 @@
 		"format:fix": "biome format --write .",
 		"check": "biome check .",
 		"check:fix": "biome check --write .",
-		"deploy": "astro build && wrangler deploy"
+		"deploy": "cf deploy"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git@github.com:gotomi/crux-compare.git"
 	},
 	"dependencies": {
-		"@astrojs/cloudflare": "^14.4.8",
-		"@astrojs/svelte": "^9.1.6",
-		"@biomejs/biome": "^2.6.7",
-		"astro": "^7.4.12",
+		"@astrojs/cloudflare": "^15.0.0",
+		"@astrojs/svelte": "^9.1.7",
+		"astro": "^7.5.3",
 		"kruk": "^0.8.0",
-		"prepend-http": "^4.0.0",
-		"svelte": "^5.57.3"
+		"svelte": "^5.63.0"
 	},
 	"allowScripts": {
 		"esbuild": true,
 		"workerd": true
 	},
 	"devDependencies": {
-		"vitest": "^5.1.1",
-		"wrangler": "^4.162.0"
+		"@biomejs/biome": "^2.6.12",
+		"cf": "^1.4.0",
+		"vitest": "^5.1.2"
 	},
 	"type": "module"
 }

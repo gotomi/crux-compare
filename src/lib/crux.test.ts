@@ -4,6 +4,7 @@ import {
 	HISTORY_METRIC_NAMES,
 	HISTORY_SOFTNAV_METRIC_NAMES,
 	historyMetricSelection,
+	normalizeUrl,
 	REQUEST_METRIC_NAMES,
 	trendOf,
 } from "./crux";
@@ -224,6 +225,29 @@ describe("convertHistoryData", () => {
 
 	it("returns an error for an empty history response", () => {
 		expect(convertHistoryData([])).toEqual({ error: "data not found" });
+	});
+});
+
+describe("normalizeUrl", () => {
+	it("prepends https:// when no scheme is given", () => {
+		expect(normalizeUrl("example.com")).toBe("https://example.com");
+		expect(normalizeUrl("  example.com/path  ")).toBe(
+			"https://example.com/path",
+		);
+		expect(normalizeUrl("localhost:3000")).toBe("https://localhost:3000");
+	});
+
+	it("keeps existing schemes and trims whitespace", () => {
+		expect(normalizeUrl("http://example.com")).toBe("http://example.com");
+		expect(normalizeUrl(" https://example.com/path ")).toBe(
+			"https://example.com/path",
+		);
+		expect(normalizeUrl("ftp://example.com")).toBe("ftp://example.com");
+	});
+
+	it("rejects strings that are still not valid URLs", () => {
+		expect(() => normalizeUrl("not a url")).toThrow("Invalid URL");
+		expect(() => normalizeUrl("/path-only")).toThrow("Invalid URL");
 	});
 });
 
